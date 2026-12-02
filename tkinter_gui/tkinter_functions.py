@@ -4,6 +4,7 @@ from tasks_list_logic import add_tasks_list
 def screen_configurations():
    root = Tk()
    root.geometry("800x600")
+   root.title("Todolist App")
    return root
 
 def tasks_lists_form(frame, operations_object):
@@ -11,37 +12,66 @@ def tasks_lists_form(frame, operations_object):
   
   custom_row = 0
   these_tasks_lists = operations_object.tasks_lists
+  counter = 0
+  edit_counter = 1
+  delete_counter = 1
+  date_counter = 1
 
+  frame_lists = []
   for tasks_list in these_tasks_lists:
-      entry = ttk.Entry(frame)
+      single_tasks_list_frame = Frame(
+         frame, 
+         highlightbackground="#808080", 
+         highlightthickness=1
+         )
+        
+      single_tasks_list_frame.grid(pady=20)
+      print(counter)
+      entry = ttk.Entry(single_tasks_list_frame, font=("Arial", 18), width=30)
       entry.insert(0, tasks_list.name)
       entry.config(state="readonly")
-      entry.grid(sticky='e', column=0, row=custom_row, padx=50)
+      if counter == 0:
+        entry.grid(column=0, columnspan=7, row=counter)
+      else:
+        entry.grid(column=0, columnspan=7, row=counter)
       edit_action = ttk.Button(
-        frame,
+        single_tasks_list_frame,
         text="Edit")
       tasks_list_id = tasks_list.id
       edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = frame, action_row = custom_row, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, action_row, operations_object, tasks_list_id)
             )
-      edit_action.grid( row=custom_row, sticky='e')
+     
+      if edit_counter == 1:
+        edit_action.grid( row=edit_counter, column=0, pady=(5 , 20))
+      else:
+        edit_action.grid( row=edit_counter, column=0, pady=(5 , 20))
       delete_action = ttk.Button(
-          frame,
-          text="Delete"
+      single_tasks_list_frame,
+      text="Delete"
       )
-      delete_action.grid(row=custom_row, sticky='e', column= 4)
+      if delete_counter == 1:
+        delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
+      else:
+        delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
       delete_action.config(command= lambda tasks_list_id = tasks_list_id, the_frame = frame : delete_task_list(tasks_list_id, the_frame, operations_object))
-      
+      counter += 2
+      edit_counter += 2
+
+      custom_row += 2
+      delete_counter += 2
+      custom_row = 0
+
+      date_entry = ttk.Entry(single_tasks_list_frame)
+      date_entry.insert(0, tasks_list.date)
+      date_entry.config(state="readonly")
+      if date_counter == 1:
+        date_entry.grid(column=2, row=date_counter, pady=(5 , 20))
+      else:
+        date_entry.grid(column=2, row=date_counter, pady=(5 , 20))
 
       custom_row += 1
-  custom_row = 0
-  for tasks_list in these_tasks_lists:
-      entry = ttk.Entry(frame,)
-      entry.insert(0, tasks_list.date)
-      entry.config(state="readonly")
-      entry.grid(sticky='e', column=3, row=custom_row)
-
-      custom_row += 1
-
+      date_counter += 2
+  
 
 def edit_task_list(new_entry, edit_action, the_frame, action_row, operations_object, tasks_list_id):
     new_entry.config(state = "normal")
@@ -81,18 +111,24 @@ def cancel_function(save_button, cancel_button, edit_action,entry):
 
 
 def create_tasks_list_form(frame, operations_object, tasks_list_frame):
-    
-  create_label = ttk.Label(frame, text="Create A TaskList Title")
-  tasks_list_subject = ttk.Entry(frame)
+
+  
+  
+  style = ttk.Style()
+  style.configure('Big.TButton', font=("Arial", 18))
+  
+  create_label = ttk.Label(frame, text="Add A Todolist", font=("Arial", 18), width=30)
+  tasks_list_subject = ttk.Entry(frame, font=("Arial", 18), width=30)
   create_button = ttk.Button(
     frame,
-    text="Create",
-    command= lambda: save_task_list(tasks_list_subject, operations_object, tasks_list_frame)
+    text="Add",
+    command= lambda: save_task_list(tasks_list_subject, operations_object, tasks_list_frame),
+    style='Big.TButton'
   )
 
 
-  create_label.grid(padx=5, pady=5)
-  tasks_list_subject.grid(padx=5)
+  create_label.grid(pady=5)
+  tasks_list_subject.grid(padx=(0,5))
   create_button.grid(row=1,column=1)
 
 def save_task_list(subject, operations_object, frame):
@@ -116,7 +152,7 @@ def refresh_tasks_list(operations_object, frame):
                 entry = ttk.Entry(frame)
                 entry.insert(0, tasks_list.name)
                 entry.config(state="readonly")
-                entry.grid(sticky='e', column=0, row=custom_row, padx=50)
+                entry.grid(sticky='e', column=0, row=custom_row, padx=(20, 80))
                 edit_action = ttk.Button(
                   frame,
                   text="Edit")
