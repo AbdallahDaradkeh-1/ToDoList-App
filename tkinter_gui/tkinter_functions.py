@@ -12,7 +12,7 @@ def screen_configurations():
 
 
 
-def tasks_lists_form(frame, operations_object):
+def tasks_lists_form(tasks_list_frame, operations_object):
   
   
   custom_row = 0
@@ -23,14 +23,15 @@ def tasks_lists_form(frame, operations_object):
   date_counter = 1
   global save_cancel_counter
   frame_lists = []
+  single_tasks_list_frame = Frame(
+           tasks_list_frame, 
+           highlightbackground="#808080", 
+           highlightthickness=1
+           )
+          
+  single_tasks_list_frame.grid(pady=20)
   for tasks_list in these_tasks_lists:
-      single_tasks_list_frame = Frame(
-         frame, 
-         highlightbackground="#808080", 
-         highlightthickness=1
-         )
-        
-      single_tasks_list_frame.grid(pady=20)
+     
       print(counter)
       entry = ttk.Entry(single_tasks_list_frame, font=("Arial", 18), width=30)
       entry.insert(0, tasks_list.name)
@@ -43,7 +44,7 @@ def tasks_lists_form(frame, operations_object):
         single_tasks_list_frame,
         text="Edit")
       tasks_list_id = tasks_list.id
-      edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = frame, action_row = custom_row, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, action_row, operations_object, tasks_list_id, save_cancel_counter)
+      edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, tasks_list_frame_argument = tasks_list_frame, action_row = custom_row, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, tasks_list_frame_argument, action_row, operations_object, tasks_list_id, save_cancel_counter, single_tasks_list_frame)
             )
      
       if edit_counter == 1:
@@ -61,7 +62,7 @@ def tasks_lists_form(frame, operations_object):
         delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
       else:
         delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
-      delete_action.config(command= lambda tasks_list_id = tasks_list_id, the_frame = frame : delete_task_list(tasks_list_id, the_frame, operations_object))
+      delete_action.config(command= lambda tasks_list_id = tasks_list_id, tasks_list_frame_argument = tasks_list_frame : delete_task_list(tasks_list_id, tasks_list_frame_argument, operations_object))
       counter += 2
 
       edit_counter += 2
@@ -83,13 +84,13 @@ def tasks_lists_form(frame, operations_object):
       date_counter += 2
   
 
-def edit_task_list(new_entry, edit_action, the_frame, action_row, operations_object, tasks_list_id, save_cancel_counter_argument):
+def edit_task_list(new_entry, edit_action, tasks_list_frame, action_row, operations_object, tasks_list_id, save_cancel_counter_argument, single_tasks_list_frame):
     new_entry.config(state = "normal")
     new_entry.focus_set()
     new_entry.select_range(0, END)
     edit_action.grid_remove()
-    save_button = ttk.Button(the_frame, text="Save")
-    cancel_button = ttk.Button(the_frame, text="Cancel")
+    save_button = ttk.Button(single_tasks_list_frame, text="Save")
+    cancel_button = ttk.Button(single_tasks_list_frame, text="Cancel")
 
     if save_cancel_counter_argument == 1:
        
