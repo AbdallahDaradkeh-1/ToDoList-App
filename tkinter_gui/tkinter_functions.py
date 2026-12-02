@@ -1,11 +1,16 @@
 from tkinter import *
 from tkinter import ttk
 from tasks_list_logic import add_tasks_list
+
+
+save_cancel_counter = 1
 def screen_configurations():
    root = Tk()
    root.geometry("800x600")
    root.title("Todolist App")
    return root
+
+
 
 def tasks_lists_form(frame, operations_object):
   
@@ -16,7 +21,7 @@ def tasks_lists_form(frame, operations_object):
   edit_counter = 1
   delete_counter = 1
   date_counter = 1
-
+  global save_cancel_counter
   frame_lists = []
   for tasks_list in these_tasks_lists:
       single_tasks_list_frame = Frame(
@@ -38,7 +43,7 @@ def tasks_lists_form(frame, operations_object):
         single_tasks_list_frame,
         text="Edit")
       tasks_list_id = tasks_list.id
-      edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = frame, action_row = custom_row, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, action_row, operations_object, tasks_list_id)
+      edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = frame, action_row = custom_row, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, action_row, operations_object, tasks_list_id, save_cancel_counter)
             )
      
       if edit_counter == 1:
@@ -49,14 +54,19 @@ def tasks_lists_form(frame, operations_object):
       single_tasks_list_frame,
       text="Delete"
       )
+
+      
+
       if delete_counter == 1:
         delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
       else:
         delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
       delete_action.config(command= lambda tasks_list_id = tasks_list_id, the_frame = frame : delete_task_list(tasks_list_id, the_frame, operations_object))
       counter += 2
+
       edit_counter += 2
 
+      
       custom_row += 2
       delete_counter += 2
       custom_row = 0
@@ -73,17 +83,24 @@ def tasks_lists_form(frame, operations_object):
       date_counter += 2
   
 
-def edit_task_list(new_entry, edit_action, the_frame, action_row, operations_object, tasks_list_id):
+def edit_task_list(new_entry, edit_action, the_frame, action_row, operations_object, tasks_list_id, save_cancel_counter_argument):
     new_entry.config(state = "normal")
     new_entry.focus_set()
     new_entry.select_range(0, END)
     edit_action.grid_remove()
     save_button = ttk.Button(the_frame, text="Save")
-    save_button.grid(row=action_row, sticky='e')
     cancel_button = ttk.Button(the_frame, text="Cancel")
-    cancel_button.grid(row=action_row, column=2)
+
+    if save_cancel_counter_argument == 1:
+       
+      save_button.grid(column=3, row=save_cancel_counter_argument)  
+      cancel_button.grid(row=save_cancel_counter_argument, column=4)
+    else:
+      save_button.grid(column=3, row=save_cancel_counter_argument)  
+      cancel_button.grid(row=save_cancel_counter_argument, column=4)
     # entry.grid_configure()
-    
+    global save_cancel_counter
+    save_cancel_counter+=2
 
     save_button.config(command= lambda entry = new_entry, save_button = save_button, cancel_button = cancel_button, operations_object= operations_object, edit_action = edit_action, tasks_list_id = tasks_list_id : save_new_task_list(entry, save_button, cancel_button, operations_object, edit_action, tasks_list_id))
     cancel_button.config(command=lambda save_button = save_button, cancel_button = cancel_button, edit_action = edit_action, entry = new_entry : cancel_function(save_button, cancel_button, edit_action, entry))
