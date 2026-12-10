@@ -98,9 +98,9 @@ def edit_task_list(new_entry, edit_action, operations_object, tasks_list_id, sin
     save_button.config(command= lambda entry = new_entry, save_button = save_button, cancel_button = cancel_button, operations_object= operations_object, edit_action = edit_action, tasks_list_id = tasks_list_id : save_new_task_list(entry, save_button, cancel_button, operations_object, edit_action, tasks_list_id))
     cancel_button.config(command=lambda save_button = save_button, cancel_button = cancel_button, edit_action = edit_action, entry = new_entry : cancel_function(save_button, cancel_button, edit_action, entry))
 
-def delete_task_list(tasks_list_id, the_frame, operations_object):
+def delete_task_list(tasks_list_id, tasks_list_frame, operations_object):
     operations_object.delete_task_list(tasks_list_id)
-    refresh_tasks_list(operations_object, the_frame)
+    refresh_tasks_list(operations_object, tasks_list_frame)
     
 
 
@@ -157,6 +157,8 @@ def refresh_tasks_list(operations_object, frame):
 
   these_tasks_lists = operations_object.tasks_lists
   custom_row = 0
+
+
 
   for tasks_list in these_tasks_lists:
                 entry = ttk.Entry(frame)
