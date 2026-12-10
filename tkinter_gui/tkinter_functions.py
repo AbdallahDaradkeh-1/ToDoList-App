@@ -155,6 +155,7 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
   #* Delete All tasks_list attributes inside tasks_list_frame
   #  And Rebuild them with the new tasks_list that the user add
   # **#
+
   for widget in tasks_list_frame.winfo_children():
     widget.destroy()
 
@@ -162,31 +163,32 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
   custom_row = 0
 
 
-
+  single_tasks_list_frame = Frame(tasks_list_frame)
+  single_tasks_list_frame.grid()
   for tasks_list in these_tasks_lists:
-                entry = ttk.Entry(tasks_list_frame)
+                entry = ttk.Entry(single_tasks_list_frame)
                 entry.insert(0, tasks_list.name)
                 entry.config(state="readonly")
                 entry.grid(sticky='e', column=0, row=custom_row, padx=(20, 80))
                 edit_action = ttk.Button(
-                  tasks_list_frame,
+                  single_tasks_list_frame,
                   text="Edit")
                 tasks_list_id = tasks_list.id
-                edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = tasks_list_frame, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, operations_object, tasks_list_id)
+                edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = single_tasks_list_frame, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, operations_object, tasks_list_id)
                       )
                 edit_action.grid( row=custom_row, sticky='e')
                 delete_action = ttk.Button(
-                    tasks_list_frame,
+                    single_tasks_list_frame,
                     text="Delete"
                 )
                 delete_action.grid(row=custom_row, sticky='e', column= 4)
-                delete_action.config(command= lambda tasks_list_id = tasks_list_id, tasks_list_frame = tasks_list_frame : delete_task_list(tasks_list_id, tasks_list_frame, operations_object))
+                delete_action.config(command= lambda tasks_list_id = tasks_list_id, single_tasks_list_frame = single_tasks_list_frame : delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object))
     
                 custom_row += 1
     
   custom_row = 0
   for tasks_list in these_tasks_lists:
-    entry = Entry(tasks_list_frame,)
+    entry = Entry(single_tasks_list_frame,)
     entry.insert(0, tasks_list.date)
     entry.config(state="readonly")
     entry.grid(sticky='e', column=1, row=custom_row)
