@@ -174,7 +174,7 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
                   single_tasks_list_frame,
                   text="Edit")
                 tasks_list_id = tasks_list.id
-                edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, the_frame = single_tasks_list_frame, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, the_frame, operations_object, tasks_list_id)
+                edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, single_tasks_list_frame = single_tasks_list_frame, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, single_tasks_list_frame, operations_object, tasks_list_id)
                       )
                 edit_action.grid( row=custom_row, sticky='e')
                 delete_action = ttk.Button(
