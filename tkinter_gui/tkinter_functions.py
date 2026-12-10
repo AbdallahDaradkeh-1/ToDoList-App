@@ -161,37 +161,51 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
 
   these_tasks_lists = operations_object.tasks_lists
   custom_row = 0
-
-
+  name_counter = 0
+  rest_widgets_row_counter = 1
   single_tasks_list_frame = Frame(tasks_list_frame)
   single_tasks_list_frame.grid()
   for tasks_list in these_tasks_lists:
                 entry = ttk.Entry(single_tasks_list_frame)
                 entry.insert(0, tasks_list.name)
                 entry.config(state="readonly")
-                entry.grid(sticky='e', column=0, row=custom_row, padx=(20, 80))
+                if name_counter == 0:
+                
+                  entry.grid(sticky='e', column=0, row=name_counter, padx=(20, 80))
+                else:
+                  entry.grid(sticky='e', column=0, row=name_counter, padx=(20, 80))
+                   
                 edit_action = ttk.Button(
                   single_tasks_list_frame,
                   text="Edit")
                 tasks_list_id = tasks_list.id
                 edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, single_tasks_list_frame = single_tasks_list_frame, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, single_tasks_list_frame, operations_object, tasks_list_id)
                       )
-                edit_action.grid( row=custom_row, sticky='e')
+                if rest_widgets_row_counter == 1:
+                  edit_action.grid( row=rest_widgets_row_counter, sticky='e')
+                else:
+                  edit_action.grid( row=rest_widgets_row_counter, sticky='e')
+                   
                 delete_action = ttk.Button(
                     single_tasks_list_frame,
                     text="Delete"
                 )
-                delete_action.grid(row=custom_row, sticky='e', column= 4)
+                if rest_widgets_row_counter == 1:
+                  delete_action.grid(row=rest_widgets_row_counter, sticky='e', column= 4)
+                else:
+                  delete_action.grid(row=rest_widgets_row_counter, sticky='e', column= 4)
+                   
                 delete_action.config(command= lambda tasks_list_id = tasks_list_id, single_tasks_list_frame = single_tasks_list_frame : delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object))
     
                 custom_row += 1
-    
+                name_counter += 2
+                rest_widgets_row_counter += 2
   custom_row = 0
-  for tasks_list in these_tasks_lists:
-    entry = Entry(single_tasks_list_frame,)
-    entry.insert(0, tasks_list.date)
-    entry.config(state="readonly")
-    entry.grid(sticky='e', column=1, row=custom_row)
+  # for tasks_list in these_tasks_lists:
+  #   entry = Entry(single_tasks_list_frame,)
+  #   entry.insert(0, tasks_list.date)
+  #   entry.config(state="readonly")
+  #   entry.grid(sticky='e', column=1, row=custom_row)
 
-    custom_row += 1 
-
+    # custom_row += 1 
+   
