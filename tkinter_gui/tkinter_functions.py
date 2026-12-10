@@ -152,6 +152,9 @@ def save_task_list(subject, operations_object, frame):
 
 
 def refresh_tasks_list(operations_object, tasks_list_frame):
+  #* Delete All tasks_list attributes inside tasks_list_frame
+  #  And Rebuild them with the new tasks_list that the user add
+  # **#
   for widget in tasks_list_frame.winfo_children():
     widget.destroy()
 
