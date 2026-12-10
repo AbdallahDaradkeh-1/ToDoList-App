@@ -198,14 +198,18 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
                 delete_action.config(command= lambda tasks_list_id = tasks_list_id, single_tasks_list_frame = single_tasks_list_frame : delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object))
     
                 custom_row += 1
+               
+                custom_row = 0
+                entry = Entry(single_tasks_list_frame,)
+                entry.insert(0, tasks_list.date)
+                entry.config(state="readonly")
+                if rest_widgets_row_counter == 1:
+                  entry.grid(sticky='e', column=1, row=rest_widgets_row_counter)
+                else:
+                  entry.grid(sticky='e', column=1, row=rest_widgets_row_counter)
+
                 name_counter += 2
                 rest_widgets_row_counter += 2
-  custom_row = 0
-  # for tasks_list in these_tasks_lists:
-  #   entry = Entry(single_tasks_list_frame,)
-  #   entry.insert(0, tasks_list.date)
-  #   entry.config(state="readonly")
-  #   entry.grid(sticky='e', column=1, row=custom_row)
 
     # custom_row += 1 
    
