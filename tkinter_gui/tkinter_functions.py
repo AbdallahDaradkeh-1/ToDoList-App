@@ -20,15 +20,15 @@ def tasks_lists_form(tasks_list_frame, operations_object):
   delete_counter = 1
   date_counter = 1
   
-  single_tasks_list_frame = Frame(
-           tasks_list_frame, 
-           highlightbackground="#808080", 
-           highlightthickness=1
-           )
-          
-  single_tasks_list_frame.grid(pady=20)
+  
   for tasks_list in these_tasks_lists:
-     
+      single_tasks_list_frame = Frame(
+                tasks_list_frame, 
+                highlightbackground="#808080", 
+                highlightthickness=1
+                )
+               
+      single_tasks_list_frame.grid(pady=20)
       
       entry = ttk.Entry(single_tasks_list_frame, font=("Arial", 18), width=30)
       entry.insert(0, tasks_list.name)
@@ -42,7 +42,7 @@ def tasks_lists_form(tasks_list_frame, operations_object):
         single_tasks_list_frame,
         text="Edit")
       tasks_list_id = tasks_list.id
-      edit_action.config(command=lambda new_entry = entry, edit_action = edit_action,operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, operations_object, tasks_list_id, single_tasks_list_frame)
+      edit_action.config(command=lambda new_entry = entry, edit_action = edit_action,operations_object =operations_object, tasks_list_id = tasks_list_id, single_tasks_list_frame= single_tasks_list_frame : edit_task_list(new_entry,edit_action, operations_object, tasks_list_id, single_tasks_list_frame)
             )
      
       if edit_counter == 1:
@@ -87,7 +87,7 @@ def edit_task_list(new_entry, edit_action, operations_object, tasks_list_id, sin
     save_button = ttk.Button(single_tasks_list_frame, text="Save")
     cancel_button = ttk.Button(single_tasks_list_frame, text="Cancel")
 
-   
+    print(new_entry.get())
        
     save_button.grid(column=3, row=new_entry.grid_info()['row']+1)  
     cancel_button.grid(row=new_entry.grid_info()['row']+1, column=4)
@@ -163,9 +163,14 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
   custom_row = 0
   name_counter = 0
   rest_widgets_row_counter = 1
-  single_tasks_list_frame = Frame(tasks_list_frame)
-  single_tasks_list_frame.grid(pady=20)
+  
   for tasks_list in these_tasks_lists:
+                single_tasks_list_frame = Frame(
+                                tasks_list_frame, 
+                                highlightbackground="#808080", 
+                                highlightthickness=1
+                                )
+                single_tasks_list_frame.grid(pady=20)
                 entry = ttk.Entry(single_tasks_list_frame, font=("Arial", 18), width=30)
                 entry.insert(0, tasks_list.name)
                 entry.config(state="readonly")
