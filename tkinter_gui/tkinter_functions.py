@@ -46,9 +46,9 @@ def tasks_lists_form(tasks_list_frame, operations_object):
             )
      
       if edit_counter == 1:
-        edit_action.grid( row=edit_counter, column=0, pady=(5 , 20))
+        edit_action.grid( row=edit_counter, column=0)
       else:
-        edit_action.grid( row=edit_counter, column=0, pady=(5 , 20))
+        edit_action.grid( row=edit_counter, column=0)
       delete_action = ttk.Button(
       single_tasks_list_frame,
       text="Delete"
@@ -57,9 +57,9 @@ def tasks_lists_form(tasks_list_frame, operations_object):
       
 
       if delete_counter == 1:
-        delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
+        delete_action.grid(row=delete_counter, column= 1)
       else:
-        delete_action.grid(row=delete_counter, column= 1, pady=(5 , 20))
+        delete_action.grid(row=delete_counter, column= 1)
       delete_action.config(command= lambda tasks_list_id = tasks_list_id, tasks_list_frame_argument = tasks_list_frame : delete_task_list(tasks_list_id, tasks_list_frame_argument, operations_object))
       counter += 2
 
@@ -72,9 +72,9 @@ def tasks_lists_form(tasks_list_frame, operations_object):
       date_entry.insert(0, tasks_list.date)
       date_entry.config(state="readonly")
       if date_counter == 1:
-        date_entry.grid(column=2, row=date_counter, pady=(5 , 20))
+        date_entry.grid(column=2, row=date_counter)
       else:
-        date_entry.grid(column=2, row=date_counter, pady=(5 , 20))
+        date_entry.grid(column=2, row=date_counter)
 
       date_counter += 2
   
@@ -182,9 +182,9 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
                 edit_action.config(command=lambda new_entry = entry, edit_action = edit_action, single_tasks_list_frame = single_tasks_list_frame, operations_object =operations_object, tasks_list_id = tasks_list_id : edit_task_list(new_entry,edit_action, single_tasks_list_frame, operations_object, tasks_list_id)
                       )
                 if rest_widgets_row_counter == 1:
-                  edit_action.grid(column=0, row=rest_widgets_row_counter, pady=(5, 20))
+                  edit_action.grid(column=0, row=rest_widgets_row_counter)
                 else:
-                  edit_action.grid(column=0, row=rest_widgets_row_counter, pady=(5, 20))
+                  edit_action.grid(column=0, row=rest_widgets_row_counter)
                    
                 delete_action = ttk.Button(
                     single_tasks_list_frame,
