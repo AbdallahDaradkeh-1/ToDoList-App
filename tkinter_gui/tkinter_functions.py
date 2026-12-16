@@ -60,7 +60,7 @@ def tasks_lists_form(tasks_list_frame, operations_object):
         delete_action.grid(row=delete_counter, column= 1)
       else:
         delete_action.grid(row=delete_counter, column= 1)
-      delete_action.config(command= lambda tasks_list_id = tasks_list_id, tasks_list_frame_argument = tasks_list_frame : delete_task_list(tasks_list_id, tasks_list_frame_argument, operations_object))
+      delete_action.config(command= lambda tasks_list_id = tasks_list_id, single_tasks_list_frame = single_tasks_list_frame, tasks_list_frame=tasks_list_frame : delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object, tasks_list_frame))
       counter += 2
 
       edit_counter += 2
@@ -98,7 +98,8 @@ def edit_task_list(new_entry, edit_action, operations_object, tasks_list_id, sin
     save_button.config(command= lambda entry = new_entry, save_button = save_button, cancel_button = cancel_button, operations_object= operations_object, edit_action = edit_action, tasks_list_id = tasks_list_id : save_new_task_list(entry, save_button, cancel_button, operations_object, edit_action, tasks_list_id))
     cancel_button.config(command=lambda save_button = save_button, cancel_button = cancel_button, edit_action = edit_action, entry = new_entry : cancel_function(save_button, cancel_button, edit_action, entry))
 
-def delete_task_list(tasks_list_id, tasks_list_frame, operations_object):
+def delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object, tasks_list_frame):
+    single_tasks_list_frame.destroy()
     operations_object.delete_task_list(tasks_list_id)
     refresh_tasks_list(operations_object, tasks_list_frame)
     
@@ -200,7 +201,7 @@ def refresh_tasks_list(operations_object, tasks_list_frame):
                 else:
                   delete_action.grid(row=rest_widgets_row_counter, column= 1)
                    
-                delete_action.config(command= lambda tasks_list_id = tasks_list_id, single_tasks_list_frame = single_tasks_list_frame : delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object))
+                delete_action.config(command= lambda tasks_list_id = tasks_list_id, single_tasks_list_frame = single_tasks_list_frame, tasks_list_frame=tasks_list_frame : delete_task_list(tasks_list_id, single_tasks_list_frame, operations_object, tasks_list_frame))
     
                 custom_row += 1
                
